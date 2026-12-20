@@ -1,0 +1,25 @@
+<title>Veilfall</title>
+<style>
+/* One screen: framed 16:9 canvas, controls underneath. Deliberately dark only. */
+:root{color-scheme:dark;--bg:#0b0a12;--stone:#222a38;--bone:#d9d4c2;--gold:#e0b866;--muted:#8d8aa0}
+body{background:var(--bg);color:var(--bone);font:14px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+h1{margin:0;font:600 20px Georgia,serif;letter-spacing:.3em;color:var(--gold)}
+p{margin:0;color:var(--muted)}
+canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;border:1px solid var(--stone);cursor:crosshair;touch-action:none;outline:none;user-select:none}
+canvas:focus-visible{border-color:var(--gold)}
+.touch{display:none;justify-content:space-between;align-items:center;gap:12px;user-select:none;-webkit-user-select:none}
+@media (pointer:coarse){.touch{display:flex}}
+#stick{width:120px;height:120px;border-radius:50%;border:1px solid var(--muted);position:relative;touch-action:none}
+#nub{position:absolute;left:39px;top:39px;width:40px;height:40px;border-radius:50%;background:var(--stone)}
+.touch button{width:76px;height:76px;border-radius:50%;border:1px solid var(--gold);background:var(--stone);color:var(--bone);touch-action:none}
+</style>
+<main>
+<h1>VEILFALL</h1>
+<canvas id="game" width="1440" height="810" tabindex="0" aria-label="Veilfall game. Use the menu to begin."></canvas>
+<div class="touch"><div id="stick"><div id="nub"></div></div><div style="display:flex;gap:12px"><button id="bDodge">Dodge</button><button id="bAttack">Attack</button></div></div>
+<p id="help">Move with WASD, ZQSD or arrows. Aim with the mouse. Right click or J to attack, and press again to chain three hits. Space, Shift or left click to dodge. Pick cards with 1, 2, 3 or a click. E reads shrines and inscriptions. M mutes sound.</p>
+</main>
+<script>
+/*JS*/
+</script>

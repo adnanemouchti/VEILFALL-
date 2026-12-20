@@ -1,0 +1,15 @@
+window.sim=n=>{for(let i=0;i<n;i++)step()};
+window.bootVal=()=>{DUNGEON_MODE='ruins';tutorialSeen=true;startRun(7);run.fade=0;sim(2);const r=run.plan.find(n=>n.kind==='reaper');rs(r.id).cleared=true;valAfterReaper();run.fade=0;sim(2);return run.phase};
+window.toHall=()=>{bootVal();run.vdoorOpen=true;loadRoom(run.valHallId,{door:'S'});run.fade=0;sim(3);return run.phase};
+window.fight=(hp)=>{toHall();sim(40);valSkip();sim(2);run.val.title=0;if(hp){player.maxHp=hp;player.hp=hp}return run.phase};
+window.B=()=>run.val.boss;
+window.untilAi=(ai,max=1800,keep=true)=>{let n=0;while(B().ai!==ai&&n++<max){if(keep)player.hinv=1;step()}return B().ai===ai};
+window.stand=()=>{player.dinv=0;player.hinv=0};
+window.trace=(secs,keep)=>{const out=[];let last='';for(let i=0;i<secs*60;i++){if(keep)player.hinv=1;step();if(run.phase!=='fight')break;const a=B().ai;if(a!==last){out.push([+(i/60).toFixed(2),a]);last=a}}return out};
+0;
+window.dmg=(n)=>hurtEnemy(B(),n,1,0,false);
+window.nearest=()=>{};
+window.holdKey=(codes,fr)=>{codes.forEach(c=>keys.add(c));sim(fr);codes.forEach(c=>keys.delete(c))};
+window.insideE=(x,y,rx,ry)=>Math.pow((x-240)/rx,2)+Math.pow((y-172)/ry,2)<=1.0001;
+0;
+window.simInv=n=>{for(let i=0;i<n;i++){player.hinv=1;step()}};0;
